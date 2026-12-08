@@ -1,3 +1,5 @@
+#include "ultra_watchface.h"
+static UltraWatchface g_ultra_wf;
 #include "lcd_display.h"
 #include "assets/lang_config.h"
 #include "gif/lvgl_gif.h"
