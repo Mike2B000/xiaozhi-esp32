@@ -41,3 +41,4 @@
 #define DISPLAY_BACKLIGHT_PIN GPIO_NUM_NC
 #define DISPLAY_BACKLIGHT_OUTPUT_INVERT false
 #endif // _BOARD_CONFIG_H_
+// Trigger 2.06 build
