@@ -1,5 +1,4 @@
 #include <cmath>
-#include <cmath>
 #include "boards/waveshare/amoled_2_06_touch.h"
 
 #include "wifi_board.h"
@@ -119,6 +118,7 @@ public:
         lv_obj_set_style_pad_right(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_display_add_event_cb(display_, rounder_event_cb, LV_EVENT_INVALIDATE_AREA, NULL);
 
+        {
         lv_color_t sage_bg   = lv_color_hex(0x020814);
         lv_color_t sage_pan  = lv_color_hex(0x041E2E);
         lv_color_t sage_cyan = lv_color_hex(0x00F0FF);
@@ -202,18 +202,8 @@ public:
             lv_obj_set_style_radius(chat_message_label_, 8, 0);
             lv_obj_set_style_pad_all(chat_message_label_, 10, 0);
         }
-
-
-        // === GREAT SAGE (TENSURA) ASTRAL HUD & MAGIC CIRCLE ===
-        lv_color_t sage_bg   = lv_color_hex(0x020814);
-        lv_color_t sage_pan  = lv_color_hex(0x041E2E);
-        lv_color_t sage_cyan = lv_color_hex(0x00F0FF);
-        lv_color_t sage_gold = lv_color_hex(0xFFD54F);
-
-        if (container_) {
-            lv_obj_set_style_bg_color(container_, sage_bg, 0);
-            lv_obj_set_style_text_color(container_, sage_cyan, 0);
         }
+    }
         if (status_bar_) {
             lv_obj_set_style_bg_color(status_bar_, sage_pan, 0);
             lv_obj_set_style_border_color(status_bar_, sage_cyan, 0);
