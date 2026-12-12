@@ -187,6 +187,15 @@ public:
 
             struct Ctx { lv_obj_t* a; lv_obj_t* b; };
             static Ctx ctx = { l1, l2 };
+            static lv_point_precise_t init1[4] = {{110, 6}, {200, 162}, {20, 162}, {110, 6}};
+            static lv_point_precise_t init2[4] = {{110, 214}, {20, 58}, {200, 58}, {110, 214}};
+            lv_line_set_points(l1, init1, 4);
+            lv_line_set_points(l2, init2, 4);
+            lv_obj_move_foreground(banner);
+            lv_obj_move_foreground(r1);
+            lv_obj_move_foreground(r2);
+            lv_obj_move_foreground(l1);
+            lv_obj_move_foreground(l2);
             lv_timer_create([](lv_timer_t* t) {
                 Ctx* c = (Ctx*)lv_timer_get_user_data(t);
                 ang += 0.05f;
