@@ -152,7 +152,7 @@ public:
             lv_obj_set_style_bg_opa(outer_ring, LV_OPA_TRANSP, 0);
             lv_obj_set_style_border_color(outer_ring, sage_cyan, 0);
             lv_obj_set_style_border_width(outer_ring, 2, 0);
-            lv_obj_clear_flag(outer_ring, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+            lv_obj_clear_flag(outer_ring, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
             lv_obj_move_background(outer_ring);
 
             lv_obj_t* inner_ring = lv_obj_create(content_);
@@ -162,7 +162,7 @@ public:
             lv_obj_set_style_bg_opa(inner_ring, LV_OPA_TRANSP, 0);
             lv_obj_set_style_border_color(inner_ring, sage_gold, 0);
             lv_obj_set_style_border_width(inner_ring, 2, 0);
-            lv_obj_clear_flag(inner_ring, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+            lv_obj_clear_flag(inner_ring, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
             lv_obj_move_background(inner_ring);
 
             lv_obj_t* core_ring = lv_obj_create(content_);
@@ -173,7 +173,7 @@ public:
             lv_obj_set_style_bg_color(core_ring, sage_pan, 0);
             lv_obj_set_style_border_color(core_ring, sage_cyan, 0);
             lv_obj_set_style_border_width(core_ring, 1, 0);
-            lv_obj_clear_flag(core_ring, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+            lv_obj_clear_flag(core_ring, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
             lv_obj_move_background(core_ring);
         }
 
