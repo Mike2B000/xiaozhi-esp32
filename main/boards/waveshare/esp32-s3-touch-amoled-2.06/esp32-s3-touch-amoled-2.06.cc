@@ -196,18 +196,6 @@ public:
             lv_obj_move_foreground(r2);
             lv_obj_move_foreground(l1);
             lv_obj_move_foreground(l2);
-            lv_timer_create([](lv_timer_t* t) {
-                Ctx* c = (Ctx*)lv_timer_get_user_data(t);
-                ang += 0.05f;
-                for (int i = 0; i < 4; i++) {
-                    float a1 = ang + (i % 3) * 2.094395f;
-                    float a2 = -ang + 1.047197f + (i % 3) * 2.094395f;
-                    p1[i].x = 110.0f + cosf(a1) * 104.0f; p1[i].y = 110.0f + sinf(a1) * 104.0f;
-                    p2[i].x = 110.0f + cosf(a2) * 104.0f; p2[i].y = 110.0f + sinf(a2) * 104.0f;
-                }
-                lv_line_set_points(c->a, p1, 4);
-                lv_line_set_points(c->b, p2, 4);
-            }, 60, &ctx);
         }
         if (chat_message_label_) {
             lv_obj_set_style_text_color(chat_message_label_, lv_color_hex(0xE0F7FA), 0);
@@ -251,7 +239,7 @@ private:
     PowerSaveTimer* power_save_timer_;
 
     void InitializePowerSaveTimer() {
-        power_save_timer_ = new PowerSaveTimer(-1, 60, 300);
+        power_save_timer_ = new PowerSaveTimer(-1, 600, 3600);
         power_save_timer_->OnEnterSleepMode([this]() {
             GetDisplay()->SetPowerSaveMode(true);
             GetBacklight()->SetBrightness(20); });
