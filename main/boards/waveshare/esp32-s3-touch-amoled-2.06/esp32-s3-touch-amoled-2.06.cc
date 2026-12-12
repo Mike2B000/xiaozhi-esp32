@@ -124,87 +124,103 @@ public:
         lv_color_t sage_cyan = lv_color_hex(0x00F0FF);
         lv_color_t sage_gold = lv_color_hex(0xFFD54F);
 
-        if (container_) { lv_obj_set_style_bg_color(container_, sage_bg, 0); lv_obj_set_style_text_color(container_, sage_cyan, 0); }
-        if (status_bar_) { lv_obj_set_style_bg_color(status_bar_, sage_pan, 0); lv_obj_set_style_border_color(status_bar_, sage_cyan, 0); lv_obj_set_style_border_width(status_bar_, 2, 0); }
-        if (status_label_) { lv_obj_set_style_text_color(status_label_, sage_gold, 0); }
-        if (content_) {
-            lv_obj_set_style_bg_color(content_, sage_bg, 0);
-            lv_obj_t* banner = lv_obj_create(content_);
-            lv_obj_set_size(banner, 360, 36);
-            lv_obj_align(banner, LV_ALIGN_TOP_MID, 0, 8);
-            lv_obj_set_style_bg_color(banner, sage_pan, 0);
-            lv_obj_set_style_bg_opa(banner, LV_OPA_80, 0);
-            lv_obj_set_style_border_color(banner, sage_cyan, 0);
-            lv_obj_set_style_border_width(banner, 2, 0);
-            lv_obj_set_style_radius(banner, 6, 0);
-            lv_obj_clear_flag(banner, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_IGNORE_LAYOUT));
+        lv_obj_t* scr = lv_screen_active();
+        lv_obj_set_style_bg_color(scr, sage_bg, 0);
+        lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
 
-            lv_obj_t* banner_lbl = lv_label_create(banner);
-            lv_label_set_text(banner_lbl, "<< UNIQUE SKILL: GREAT SAGE >>");
-            lv_obj_set_style_text_color(banner_lbl, sage_gold, 0);
-            lv_obj_center(banner_lbl);
-
-            lv_obj_t* r1 = lv_obj_create(content_);
-            lv_obj_set_size(r1, 250, 250);
-            lv_obj_align(r1, LV_ALIGN_CENTER, 0, -15);
-            lv_obj_set_style_radius(r1, LV_RADIUS_CIRCLE, 0);
-            lv_obj_set_style_bg_opa(r1, LV_OPA_TRANSP, 0);
-            lv_obj_set_style_border_color(r1, sage_cyan, 0);
-            lv_obj_set_style_border_width(r1, 3, 0);
-            lv_obj_clear_flag(r1, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_IGNORE_LAYOUT));
-            
-
-            lv_obj_t* r2 = lv_obj_create(content_);
-            lv_obj_set_size(r2, 226, 226);
-            lv_obj_align(r2, LV_ALIGN_CENTER, 0, -15);
-            lv_obj_set_style_radius(r2, LV_RADIUS_CIRCLE, 0);
-            lv_obj_set_style_bg_opa(r2, LV_OPA_TRANSP, 0);
-            lv_obj_set_style_border_color(r2, sage_gold, 0);
-            lv_obj_set_style_border_width(r2, 2, 0);
-            lv_obj_clear_flag(r2, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_IGNORE_LAYOUT));
-            
-
-            static lv_point_precise_t p1[4], p2[4];
-            static float ang = 0.0f;
-            lv_obj_t* l1 = lv_line_create(content_);
-            lv_obj_set_style_line_color(l1, sage_cyan, 0);
-            lv_obj_set_style_line_width(l1, 2, 0);
-            lv_obj_align(l1, LV_ALIGN_CENTER, 0, -15);
-            lv_obj_add_flag(l1, LV_OBJ_FLAG_IGNORE_LAYOUT);
-            lv_obj_clear_flag(l1, LV_OBJ_FLAG_CLICKABLE);
-            
-
-            lv_obj_t* l2 = lv_line_create(content_);
-            lv_obj_set_style_line_color(l2, sage_gold, 0);
-            lv_obj_set_style_line_width(l2, 2, 0);
-            lv_obj_align(l2, LV_ALIGN_CENTER, 0, -15);
-            lv_obj_add_flag(l2, LV_OBJ_FLAG_IGNORE_LAYOUT);
-            lv_obj_clear_flag(l2, LV_OBJ_FLAG_CLICKABLE);
-            
-
-            struct Ctx { lv_obj_t* a; lv_obj_t* b; };
-            static Ctx ctx = { l1, l2 };
-            lv_timer_create([](lv_timer_t* t) {
-                Ctx* c = (Ctx*)lv_timer_get_user_data(t);
-                ang += 0.05f;
-                for (int i = 0; i < 4; i++) {
-                    float a1 = ang + (i % 3) * 2.094395f;
-                    float a2 = -ang + 1.047197f + (i % 3) * 2.094395f;
-                    p1[i].x = 110.0f + cosf(a1) * 104.0f; p1[i].y = 110.0f + sinf(a1) * 104.0f;
-                    p2[i].x = 110.0f + cosf(a2) * 104.0f; p2[i].y = 110.0f + sinf(a2) * 104.0f;
-                }
-                lv_line_set_points(c->a, p1, 4);
-                lv_line_set_points(c->b, p2, 4);
-            }, 60, &ctx);
+        if (status_bar_) {
+            lv_obj_set_style_bg_color(status_bar_, sage_pan, 0);
+            lv_obj_set_style_border_color(status_bar_, sage_cyan, 0);
+            lv_obj_set_style_border_width(status_bar_, 2, 0);
         }
+        if (status_label_) {
+            lv_obj_set_style_text_color(status_label_, sage_gold, 0);
+        }
+
+        // Top Great Sage Skill Banner
+        lv_obj_t* banner = lv_obj_create(scr);
+        lv_obj_set_size(banner, 360, 38);
+        lv_obj_align(banner, LV_ALIGN_TOP_MID, 0, 52);
+        lv_obj_set_style_bg_color(banner, sage_pan, 0);
+        lv_obj_set_style_bg_opa(banner, LV_OPA_90, 0);
+        lv_obj_set_style_border_color(banner, sage_cyan, 0);
+        lv_obj_set_style_border_width(banner, 2, 0);
+        lv_obj_set_style_radius(banner, 8, 0);
+        lv_obj_clear_flag(banner, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
+
+        lv_obj_t* banner_lbl = lv_label_create(banner);
+        lv_label_set_text(banner_lbl, "<< UNIQUE SKILL: GREAT SAGE >>");
+        lv_obj_set_style_text_color(banner_lbl, sage_gold, 0);
+        lv_obj_center(banner_lbl);
+
+        // Outer Cyan Magic Circle Ring
+        lv_obj_t* r1 = lv_obj_create(scr);
+        lv_obj_set_size(r1, 250, 250);
+        lv_obj_align(r1, LV_ALIGN_CENTER, 0, -10);
+        lv_obj_set_style_radius(r1, LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_bg_opa(r1, LV_OPA_TRANSP, 0);
+        lv_obj_set_style_border_color(r1, sage_cyan, 0);
+        lv_obj_set_style_border_width(r1, 3, 0);
+        lv_obj_clear_flag(r1, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
+
+        // Inner Gold Magic Circle Ring
+        lv_obj_t* r2 = lv_obj_create(scr);
+        lv_obj_set_size(r2, 224, 224);
+        lv_obj_align(r2, LV_ALIGN_CENTER, 0, -10);
+        lv_obj_set_style_radius(r2, LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_bg_opa(r2, LV_OPA_TRANSP, 0);
+        lv_obj_set_style_border_color(r2, sage_gold, 0);
+        lv_obj_set_style_border_width(r2, 2, 0);
+        lv_obj_clear_flag(r2, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
+
+        // Rotating Hexagram Star Triangles
+        static lv_point_precise_t p1[4] = {{110, 6}, {200, 162}, {20, 162}, {110, 6}};
+        static lv_point_precise_t p2[4] = {{110, 214}, {20, 58}, {200, 58}, {110, 214}};
+        static float ang = 0.0f;
+
+        lv_obj_t* l1 = lv_line_create(scr);
+        lv_obj_set_size(l1, 220, 220);
+        lv_line_set_points(l1, p1, 4);
+        lv_obj_set_style_line_color(l1, sage_cyan, 0);
+        lv_obj_set_style_line_width(l1, 3, 0);
+        lv_obj_align(l1, LV_ALIGN_CENTER, 0, -10);
+        lv_obj_clear_flag(l1, LV_OBJ_FLAG_CLICKABLE);
+
+        lv_obj_t* l2 = lv_line_create(scr);
+        lv_obj_set_size(l2, 220, 220);
+        lv_line_set_points(l2, p2, 4);
+        lv_obj_set_style_line_color(l2, sage_gold, 0);
+        lv_obj_set_style_line_width(l2, 3, 0);
+        lv_obj_align(l2, LV_ALIGN_CENTER, 0, -10);
+        lv_obj_clear_flag(l2, LV_OBJ_FLAG_CLICKABLE);
+
+        struct Ctx { lv_obj_t* a; lv_obj_t* b; };
+        static Ctx ctx = { l1, l2 };
+        lv_timer_create([](lv_timer_t* t) {
+            Ctx* c = (Ctx*)lv_timer_get_user_data(t);
+            ang += 0.05f;
+            for (int i = 0; i < 4; i++) {
+                float a1 = ang + (i % 3) * 2.094395f;
+                float a2 = -ang + 1.047197f + (i % 3) * 2.094395f;
+                p1[i].x = 110.0f + cosf(a1) * 102.0f; p1[i].y = 110.0f + sinf(a1) * 102.0f;
+                p2[i].x = 110.0f + cosf(a2) * 102.0f; p2[i].y = 110.0f + sinf(a2) * 102.0f;
+            }
+            lv_line_set_points(c->a, p1, 4);
+            lv_line_set_points(c->b, p2, 4);
+        }, 70, &ctx);
+
+        // Bottom Great Sage Notice Panel
         if (chat_message_label_) {
+            lv_obj_set_parent(chat_message_label_, scr);
+            lv_obj_set_width(chat_message_label_, 360);
+            lv_obj_align(chat_message_label_, LV_ALIGN_BOTTOM_MID, 0, -24);
             lv_obj_set_style_text_color(chat_message_label_, lv_color_hex(0xE0F7FA), 0);
             lv_obj_set_style_bg_color(chat_message_label_, sage_pan, 0);
-            lv_obj_set_style_bg_opa(chat_message_label_, LV_OPA_80, 0);
+            lv_obj_set_style_bg_opa(chat_message_label_, LV_OPA_90, 0);
             lv_obj_set_style_border_color(chat_message_label_, sage_cyan, 0);
             lv_obj_set_style_border_width(chat_message_label_, 2, 0);
-            lv_obj_set_style_radius(chat_message_label_, 8, 0);
-            lv_obj_set_style_pad_all(chat_message_label_, 10, 0);
+            lv_obj_set_style_radius(chat_message_label_, 10, 0);
+            lv_obj_set_style_pad_all(chat_message_label_, 12, 0);
         }
         }
     }
