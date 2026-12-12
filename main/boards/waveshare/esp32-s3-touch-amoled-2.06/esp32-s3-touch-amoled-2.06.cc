@@ -137,7 +137,7 @@ public:
             lv_obj_set_style_border_color(banner, sage_cyan, 0);
             lv_obj_set_style_border_width(banner, 2, 0);
             lv_obj_set_style_radius(banner, 6, 0);
-            lv_obj_clear_flag(banner, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
+            lv_obj_clear_flag(banner, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_IGNORE_LAYOUT));
 
             lv_obj_t* banner_lbl = lv_label_create(banner);
             lv_label_set_text(banner_lbl, "<< UNIQUE SKILL: GREAT SAGE >>");
@@ -151,8 +151,8 @@ public:
             lv_obj_set_style_bg_opa(r1, LV_OPA_TRANSP, 0);
             lv_obj_set_style_border_color(r1, sage_cyan, 0);
             lv_obj_set_style_border_width(r1, 3, 0);
-            lv_obj_clear_flag(r1, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
-            lv_obj_move_background(r1);
+            lv_obj_clear_flag(r1, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_IGNORE_LAYOUT));
+            
 
             lv_obj_t* r2 = lv_obj_create(content_);
             lv_obj_set_size(r2, 226, 226);
@@ -161,8 +161,8 @@ public:
             lv_obj_set_style_bg_opa(r2, LV_OPA_TRANSP, 0);
             lv_obj_set_style_border_color(r2, sage_gold, 0);
             lv_obj_set_style_border_width(r2, 2, 0);
-            lv_obj_clear_flag(r2, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE));
-            lv_obj_move_background(r2);
+            lv_obj_clear_flag(r2, (lv_obj_flag_t)(LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_IGNORE_LAYOUT));
+            
 
             static lv_point_precise_t p1[4], p2[4];
             static float ang = 0.0f;
@@ -170,13 +170,17 @@ public:
             lv_obj_set_style_line_color(l1, sage_cyan, 0);
             lv_obj_set_style_line_width(l1, 2, 0);
             lv_obj_align(l1, LV_ALIGN_CENTER, 0, -15);
-            lv_obj_move_background(l1);
+            lv_obj_add_flag(l1, LV_OBJ_FLAG_IGNORE_LAYOUT);
+            lv_obj_clear_flag(l1, LV_OBJ_FLAG_CLICKABLE);
+            
 
             lv_obj_t* l2 = lv_line_create(content_);
             lv_obj_set_style_line_color(l2, sage_gold, 0);
             lv_obj_set_style_line_width(l2, 2, 0);
             lv_obj_align(l2, LV_ALIGN_CENTER, 0, -15);
-            lv_obj_move_background(l2);
+            lv_obj_add_flag(l2, LV_OBJ_FLAG_IGNORE_LAYOUT);
+            lv_obj_clear_flag(l2, LV_OBJ_FLAG_CLICKABLE);
+            
 
             struct Ctx { lv_obj_t* a; lv_obj_t* b; };
             static Ctx ctx = { l1, l2 };
