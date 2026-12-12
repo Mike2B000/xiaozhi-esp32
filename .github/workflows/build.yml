@@ -14,14 +14,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Waveshare 2.06 AMOLED
+      - name: Build Waveshare 2.06 AMOLED (8MB)
         shell: bash
         run: |
           source "$IDF_PATH/export.sh"
           python scripts/build.py "waveshare/esp32-s3-touch-amoled-2.06" --name "esp32-s3-touch-amoled-2.06"
+          cp build/flash_args build/flash_args.txt
 
-      - name: Upload merged-binary.bin
+      - name: Upload 8MB firmware binaries
         uses: actions/upload-artifact@v4
         with:
           name: great-sage-xiaozhi-2.06
-          path: build/merged-binary.bin
+          path: |
+            build/flash_args.txt
+            build/bootloader/bootloader.bin
+            build/partition_table/partition-table.bin
+            build/ota_data_initial.bin
+            build/xiaozhi.bin
+            build/generated_assets.bin
