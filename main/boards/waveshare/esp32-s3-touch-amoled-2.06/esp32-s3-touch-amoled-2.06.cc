@@ -1,3 +1,4 @@
+#include <cmath>
 #include "boards/waveshare/amoled_2_06_touch.h"
 
 #include "wifi_board.h"
@@ -116,6 +117,66 @@ public:
         lv_obj_set_style_pad_left(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_obj_set_style_pad_right(status_bar_, LV_HOR_RES*  0.1, 0);
         lv_display_add_event_cb(display_, rounder_event_cb, LV_EVENT_INVALIDATE_AREA, NULL);
+
+        // === GREAT SAGE (TENSURA) ASTRAL HUD & MAGIC CIRCLE ===
+        lv_color_t sage_bg   = lv_color_hex(0x020814);
+        lv_color_t sage_pan  = lv_color_hex(0x041E2E);
+        lv_color_t sage_cyan = lv_color_hex(0x00F0FF);
+        lv_color_t sage_gold = lv_color_hex(0xFFD54F);
+
+        if (container_) {
+            lv_obj_set_style_bg_color(container_, sage_bg, 0);
+            lv_obj_set_style_text_color(container_, sage_cyan, 0);
+        }
+        if (status_bar_) {
+            lv_obj_set_style_bg_color(status_bar_, sage_pan, 0);
+            lv_obj_set_style_border_color(status_bar_, sage_cyan, 0);
+            lv_obj_set_style_border_width(status_bar_, 1, 0);
+        }
+        if (status_label_) {
+            lv_obj_set_style_text_color(status_label_, sage_gold, 0);
+        }
+        if (content_) {
+            lv_obj_set_style_bg_color(content_, sage_bg, 0);
+        }
+        if (chat_message_label_) {
+            lv_obj_set_style_text_color(chat_message_label_, lv_color_hex(0xE0F7FA), 0);
+        }
+
+        // Draw glowing concentric Great Sage magic circle rings in background
+        if (content_) {
+            lv_obj_t* outer_ring = lv_obj_create(content_);
+            lv_obj_set_size(outer_ring, 240, 240);
+            lv_obj_align(outer_ring, LV_ALIGN_CENTER, 0, -25);
+            lv_obj_set_style_radius(outer_ring, LV_RADIUS_CIRCLE, 0);
+            lv_obj_set_style_bg_opa(outer_ring, LV_OPA_TRANSP, 0);
+            lv_obj_set_style_border_color(outer_ring, sage_cyan, 0);
+            lv_obj_set_style_border_width(outer_ring, 2, 0);
+            lv_obj_clear_flag(outer_ring, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+            lv_obj_move_background(outer_ring);
+
+            lv_obj_t* inner_ring = lv_obj_create(content_);
+            lv_obj_set_size(inner_ring, 212, 212);
+            lv_obj_align(inner_ring, LV_ALIGN_CENTER, 0, -25);
+            lv_obj_set_style_radius(inner_ring, LV_RADIUS_CIRCLE, 0);
+            lv_obj_set_style_bg_opa(inner_ring, LV_OPA_TRANSP, 0);
+            lv_obj_set_style_border_color(inner_ring, sage_gold, 0);
+            lv_obj_set_style_border_width(inner_ring, 2, 0);
+            lv_obj_clear_flag(inner_ring, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+            lv_obj_move_background(inner_ring);
+
+            lv_obj_t* core_ring = lv_obj_create(content_);
+            lv_obj_set_size(core_ring, 156, 156);
+            lv_obj_align(core_ring, LV_ALIGN_CENTER, 0, -25);
+            lv_obj_set_style_radius(core_ring, LV_RADIUS_CIRCLE, 0);
+            lv_obj_set_style_bg_opa(core_ring, LV_OPA_20, 0);
+            lv_obj_set_style_bg_color(core_ring, sage_pan, 0);
+            lv_obj_set_style_border_color(core_ring, sage_cyan, 0);
+            lv_obj_set_style_border_width(core_ring, 1, 0);
+            lv_obj_clear_flag(core_ring, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+            lv_obj_move_background(core_ring);
+        }
+
     }
 };
 
