@@ -127,12 +127,12 @@ public:
         if (container_) { lv_obj_set_style_bg_color(container_, sage_bg, 0); lv_obj_set_style_text_color(container_, sage_cyan, 0); }
         if (status_bar_) { lv_obj_set_style_bg_color(status_bar_, sage_pan, 0); lv_obj_set_style_border_color(status_bar_, sage_cyan, 0); lv_obj_set_style_border_width(status_bar_, 2, 0); }
         if (status_label_) { lv_obj_set_style_text_color(status_label_, sage_gold, 0); }
+        lv_obj_t* content_ = lv_display_get_screen_active(display_);
         if (content_) {
-            lv_obj_set_style_bg_color(content_, sage_bg, 0);
-            lv_obj_set_size(content_, 410, 440);
+            if (emoji_label_) lv_obj_add_flag(emoji_label_, LV_OBJ_FLAG_HIDDEN);
             lv_obj_t* banner = lv_obj_create(content_);
             lv_obj_set_size(banner, 360, 36);
-            lv_obj_align(banner, LV_ALIGN_TOP_MID, 0, 8);
+            lv_obj_align(banner, LV_ALIGN_TOP_MID, 0, 54);
             lv_obj_set_style_bg_color(banner, sage_pan, 0);
             lv_obj_set_style_bg_opa(banner, LV_OPA_80, 0);
             lv_obj_set_style_border_color(banner, sage_cyan, 0);
